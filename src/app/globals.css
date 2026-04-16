@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #1D367E; /* Professional Marian Blue */
+  --color-primary-light: #3D5BB0;
+  --color-primary-dark: #122452;
+  --color-accent: #C5A059; /* Sophisticated Gold */
+  --color-background: #FFFFFF;
+  --color-surface: #F8FAFC;
+  --color-text-main: #1E293B;
+  --color-text-muted: #64748B;
+
+  --font-sans: var(--font-inter), sans-serif;
+  --font-heading: var(--font-oswald), sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text-main);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 700; /* Bold, no black */
+    color: var(--color-primary);
+    text-transform: capitalize; /* Title Case */
+    letter-spacing: -0.02em;
+  }
+  span, a, button {
+    text-transform: capitalize; /* Title Case for labels */
+  }
+}
+
+/* Custom Scrollbar */
+@layer utilities {
+  .compact-section {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+  
+  .glass-card {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(29, 54, 126, 0.1);
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-primary);
+    border-radius: 10px;
+  }
+}
